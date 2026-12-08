@@ -1,0 +1,105 @@
+{
+  "service": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "max_session_buffer_bytes": 65536,
+    "global_buffer_budget_bytes": 2097152,
+    "max_nesting_depth": 6,
+    "max_token_chars": 8192,
+    "quarantine_ring_capacity": 512
+  },
+  "default_protocol": {
+    "version_id": "RTOG-2026.1",
+    "description": "头颈及胸腹部根治性外照射默认剂量协议",
+    "allowed_actions": [
+      "SET_TARGET_DOSE",
+      "BOOST_PTV",
+      "ADJUST_FRACTION",
+      "ADD_BEAM_ARC",
+      "HOLD_PLAN"
+    ],
+    "allowed_modalities": [
+      "IMRT",
+      "VMAT",
+      "TOMO",
+      "SBRT",
+      "PROTON"
+    ],
+    "max_target_dose_cgy": "8000",
+    "max_single_fraction_cgy": "1200",
+    "min_fractions": 1,
+    "max_fractions": 45,
+    "oar_rules": [
+      {
+        "rule_id": "OAR-CN-SPINAL",
+        "organ_key": "spinal_cord",
+        "aliases": ["脊髓", "颈段脊髓", "胸段脊髓", "spinal_cord", "cord"],
+        "region": "cns",
+        "max_point_cgy": "4500",
+        "max_eqd2_cgy": "4500",
+        "alpha_beta_gy": "2.0",
+        "priority": 100
+      },
+      {
+        "rule_id": "OAR-CN-REGION",
+        "organ_key": "cns_general",
+        "aliases": ["中枢神经", "脊髓", "脑干", "视交叉"],
+        "region": "cns",
+        "max_point_cgy": "5400",
+        "max_eqd2_cgy": "5400",
+        "alpha_beta_gy": "2.0",
+        "priority": 50
+      },
+      {
+        "rule_id": "OAR-CN-BRAINSTEM",
+        "organ_key": "brainstem",
+        "aliases": ["脑干", "brainstem"],
+        "region": "cns",
+        "max_point_cgy": "5400",
+        "max_eqd2_cgy": "5400",
+        "alpha_beta_gy": "2.1",
+        "priority": 100
+      },
+      {
+        "rule_id": "OAR-CN-OPTIC",
+        "organ_key": "optic_chiasm",
+        "aliases": ["视交叉", "左侧视神经", "右侧视神经", "optic_chiasm", "optic_nerve"],
+        "region": "cns",
+        "max_point_cgy": "5400",
+        "max_eqd2_cgy": "5200",
+        "alpha_beta_gy": "2.0",
+        "priority": 110
+      },
+      {
+        "rule_id": "OAR-HN-PAROTID",
+        "organ_key": "parotid",
+        "aliases": ["腮腺", "左腮腺", "右腮腺", "parotid", "parotid_left", "parotid_right"],
+        "region": "head_neck",
+        "max_point_cgy": "3000",
+        "max_eqd2_cgy": "2800",
+        "alpha_beta_gy": "3.0",
+        "priority": 90
+      },
+      {
+        "rule_id": "OAR-TH-HEART",
+        "organ_key": "heart",
+        "aliases": ["心脏", "心包", "heart"],
+        "region": "thorax",
+        "max_point_cgy": "4000",
+        "max_eqd2_cgy": "3800",
+        "alpha_beta_gy": "3.0",
+        "priority": 90
+      },
+      {
+        "rule_id": "OAR-TH-LUNG",
+        "organ_key": "lung_bilateral",
+        "aliases": ["双肺", "左肺", "右肺", "lung_bilateral", "lung"],
+        "region": "thorax",
+        "max_point_cgy": "2000",
+        "max_eqd2_cgy": "2000",
+        "alpha_beta_gy": "3.0",
+        "priority": 90
+      }
+    ]
+  }
+}

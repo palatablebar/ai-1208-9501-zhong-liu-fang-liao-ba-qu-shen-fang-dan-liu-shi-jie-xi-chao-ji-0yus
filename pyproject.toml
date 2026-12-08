@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onco-plan-stream"
+version = "0.1.0"
+description = "Incremental radiotherapy plan review stream parser and OAR overdose early-interception engine."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+onco-plan-stream = "onco_plan_stream.cli:main"
